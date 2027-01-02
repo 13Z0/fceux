@@ -5168,7 +5168,20 @@ void QPianoRoll::drawArrow( QPainter *painter, int xl, int yl, int value )
 		txt[0] = (bookmarkNum % TOTAL_BOOKMARKS) + '0';
 		txt[1] = 0;
 		
+		// the digit of the current Branch is blue, the others are green, same colors as in the Branches Tree
+		const QPen rowPen = painter->pen();
+
+		if (bookmarkNum >= TOTAL_BOOKMARKS)
+		{
+			painter->setPen( QColor( 58, 179, 255 ) );
+		}
+		else
+		{
+			painter->setPen( QColor( 0, 194, 64 ) );
+		}
 		painter->drawText( x, y+pxLineTextOfs, tr(txt) );
+		// the arrows are outlined with the pen of the row
+		painter->setPen( rowPen );
 
 		hasBookmark  = true;
 		draw1stArrow = false;

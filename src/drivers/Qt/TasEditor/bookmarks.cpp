@@ -659,7 +659,17 @@ void BOOKMARKS::paintEvent(QPaintEvent *event)
 		x = pxStartCol1 + pxCharWidth;
 		snprintf( txt, sizeof(txt), "%i", item );
 
+		// the digit of the current Branch is blue, the others are green, same colors as in the Branches Tree
+		if (item == branches->getCurrentBranch())
+		{
+			painter.setPen( QColor( 58, 179, 255 ) );
+		}
+		else
+		{
+			painter.setPen( QColor( 0, 194, 64 ) );
+		}
 		painter.drawText( x, y+pxLineTextOfs, tr(txt) );
+		painter.setPen( QColor(0,0,0) );
 
 		if (taseditorConfig->oldControlSchemeForBranching && (item == selectedSlot))
 		{

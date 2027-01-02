@@ -32,7 +32,7 @@ Branches - Manager of Branches
 #include "Qt/TasEditor/TasEditorWindow.h"
 
 
-//extern COLORREF bookmark_flash_colors[TOTAL_BOOKMARK_COMMANDS][FLASH_PHASE_MAX+1];
+extern QRgb bookmark_flash_colors[TOTAL_BOOKMARK_COMMANDS][FLASH_PHASE_MAX+1];
 
 // resources
 // corners cursor animation
@@ -956,15 +956,12 @@ void BRANCHES::paintEvent(QPaintEvent *event)
 		if (bookmarks->bookmarksArray[i].flashPhase)
 		{
 			// draw colored rect
-			//HBRUSH color_brush = CreateSolidBrush(bookmark_flash_colors[bookmarks.bookmarksArray[i].flashType][bookmarks.bookmarksArray[i].flashPhase]);
-			//FrameRect(hBitmapDC, &tempRect, color_brush);
-			//DeleteObject(color_brush);
+			painter.setPen( QColor( bookmark_flash_colors[bookmarks->bookmarksArray[i].flashType][bookmarks->bookmarksArray[i].flashPhase] ) );
 		}
 		else
 		{
 			painter.setPen( QColor( 0x0, 0x0, 0x0 ) );
 			// draw black rect
-			//FrameRect(hBitmapDC, &tempRect, normalBrush);
 		}
 		box[i] = QRect( x, y, pxBoxWidth, pxBoxHeight );
 

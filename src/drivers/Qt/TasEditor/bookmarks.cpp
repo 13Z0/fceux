@@ -31,15 +31,14 @@ Bookmarks/Branches - Manager of Bookmarks
 // resources
 static char bookmarks_save_id[BOOKMARKS_ID_LEN] = "BOOKMARKS";
 static char bookmarks_skipsave_id[BOOKMARKS_ID_LEN] = "BOOKMARKX";
-// color tables for flashing when saving/loading bookmarks
-//COLORREF bookmark_flash_colors[TOTAL_BOOKMARK_COMMANDS][FLASH_PHASE_MAX+1] = {
-//	// set
-//	//0x122330, 0x1b3541, 0x254753, 0x2e5964, 0x376b75, 0x417e87, 0x4a8f97, 0x53a1a8, 0x5db3b9, 0x66c5cb, 0x70d7dc, 0x79e9ed, 
-//	0x0d1241, 0x111853, 0x161e64, 0x1a2575, 0x1f2b87, 0x233197, 0x2837a8, 0x2c3db9, 0x3144cb, 0x354adc, 0x3a50ed, 0x3f57ff, 
-//	// jump
-//	0x14350f, 0x1c480f, 0x235a0f, 0x2a6c0f, 0x317f10, 0x38910f, 0x3fa30f, 0x46b50f, 0x4dc80f, 0x54da0f, 0x5bec0f, 0x63ff10, 
-//	// deploy
-//	0x43171d, 0x541d21, 0x652325, 0x762929, 0x872f2c, 0x983530, 0xa93b34, 0xba4137, 0xcb463b, 0xdc4c3f, 0xed5243, 0xff5947 };
+// color tables for flashing when saving/loading bookmarks (0xRRGGBB)
+QRgb bookmark_flash_colors[TOTAL_BOOKMARK_COMMANDS][FLASH_PHASE_MAX+1] = {
+	// set
+	0x41120d, 0x531811, 0x641e16, 0x75251a, 0x872b1f, 0x973123, 0xa83728, 0xb93d2c, 0xcb4431, 0xdc4a35, 0xed503a, 0xff573f, 
+	// jump
+	0x0f3514, 0x0f481c, 0x0f5a23, 0x0f6c2a, 0x107f31, 0x0f9138, 0x0fa33f, 0x0fb546, 0x0fc84d, 0x0fda54, 0x0fec5b, 0x10ff63, 
+	// deploy
+	0x1d1743, 0x211d54, 0x252365, 0x292976, 0x2c2f87, 0x303598, 0x343ba9, 0x3741ba, 0x3b46cb, 0x3f4cdc, 0x4352ed, 0x4759ff };
 
 BOOKMARKS::BOOKMARKS(QWidget *parent)
 	: QWidget(parent)
@@ -672,6 +671,11 @@ void BOOKMARKS::paintEvent(QPaintEvent *event)
 
 		if (bookmarksArray[item].notEmpty)
 		{
+			// flash with text color when needed
+			if (bookmarksArray[item].flashPhase)
+			{
+				painter.setPen( QColor( bookmark_flash_colors[bookmarksArray[item].flashType][bookmarksArray[item].flashPhase] ) );
+			}
 			x = pxStartCol2 + pxCharWidth;
 
 			U32ToDecStr( txt, bookmarksArray[item].snapshot.keyFrame, 7);
@@ -683,6 +687,8 @@ void BOOKMARKS::paintEvent(QPaintEvent *event)
 			strcpy(txt, bookmarksArray[item].snapshot.description);
 
 			painter.drawText( x, y+pxLineTextOfs, tr(txt) );
+
+			painter.setPen( QColor(0,0,0) );
 		}
 		y += pxLineSpacing;
 	}
